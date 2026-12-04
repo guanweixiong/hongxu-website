@@ -1,0 +1,914 @@
+media:
+  input: assets
+  output: /assets
+  rename: safe
+content:
+- name: site-settings
+  label: ① 联系方式 / 询盘邮箱 / 默认语言
+  type: file
+  path: data/site-settings.json
+  fields:
+  - name: email
+    label: 询盘接收邮箱（客户在网站提交的询盘会发到这里）
+    type: string
+  - name: whatsapp
+    label: WhatsApp Business（国际区号+号码，如 +86 19518235103）
+    type: string
+  - name: phone
+    label: 联系电话（可留空）
+    type: string
+  - name: formEndpoint
+    label: 表单接收地址（高级，一般留空；FormSubmit 激活后可粘贴它给的随机地址以隐藏邮箱）
+    type: string
+  - name: address
+    label: 公司地址
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+  - name: company
+    label: 公司名称
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: string
+    - name: zh
+      label: 简体中文
+      type: string
+    - name: fr
+      label: Français
+      type: string
+    - name: es
+      label: Español
+      type: string
+    - name: ar
+      label: العربية
+      type: string
+  - name: defaultLanguage
+    label: 默认语言
+    type: select
+    options:
+      values:
+      - en
+      - zh
+      - fr
+      - es
+      - ar
+- name: home
+  label: ② 首页：主标题 + 轮播图 + 栏目标题
+  type: file
+  path: data/home.json
+  fields:
+  - name: heroTitle
+    label: 首页主标题（换行即换行）
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+  - name: heroText
+    label: 首页简介
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+  - name: banners
+    label: 首页轮播图（可增删、拖动排序）
+    type: object
+    list: true
+    fields:
+    - name: enabled
+      label: 显示这一张
+      type: boolean
+      default: true
+    - name: image
+      label: 图片（建议 3:2 横图）
+      type: image
+    - name: title
+      label: 标题
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: text
+      - name: zh
+        label: 简体中文
+        type: text
+      - name: fr
+        label: Français
+        type: text
+      - name: es
+        label: Español
+        type: text
+      - name: ar
+        label: العربية
+        type: text
+    - name: text
+      label: 说明文字
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: text
+      - name: zh
+        label: 简体中文
+        type: text
+      - name: fr
+        label: Français
+        type: text
+      - name: es
+        label: Español
+        type: text
+      - name: ar
+        label: العربية
+        type: text
+    - name: link
+      label: '点击跳转（如 #products、#oem、#contact）'
+      type: string
+  - name: productsHeading
+    label: 产品栏目标题
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: string
+    - name: zh
+      label: 简体中文
+      type: string
+    - name: fr
+      label: Français
+      type: string
+    - name: es
+      label: Español
+      type: string
+    - name: ar
+      label: العربية
+      type: string
+  - name: productsIntro
+    label: 产品栏目说明
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+  - name: contactHeading
+    label: 联系栏目标题
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: string
+    - name: zh
+      label: 简体中文
+      type: string
+    - name: fr
+      label: Français
+      type: string
+    - name: es
+      label: Español
+      type: string
+    - name: ar
+      label: العربية
+      type: string
+  - name: contactIntro
+    label: 联系栏目说明
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+- name: product-categories
+  label: ③ 产品分类
+  type: file
+  path: data/categories.json
+  list: true
+  fields:
+  - name: id
+    label: 分类编号（英文，勿重复；产品里要填同样的编号）
+    type: string
+    required: true
+  - name: name
+    label: 分类名称
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: string
+    - name: zh
+      label: 简体中文
+      type: string
+    - name: fr
+      label: Français
+      type: string
+    - name: es
+      label: Español
+      type: string
+    - name: ar
+      label: العربية
+      type: string
+  - name: note
+    label: 分类介绍
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+- name: product-catalog
+  label: ④ 产品（新增/编辑/上传图片）
+  type: file
+  path: data/products.json
+  list: true
+  fields:
+  - name: id
+    label: 产品编号（英文，勿重复）
+    type: string
+    required: true
+  - name: category
+    label: 所属分类编号（与③里的编号一致）
+    type: string
+    required: true
+  - name: name
+    label: 产品名称
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: string
+    - name: zh
+      label: 简体中文
+      type: string
+    - name: fr
+      label: Français
+      type: string
+    - name: es
+      label: Español
+      type: string
+    - name: ar
+      label: العربية
+      type: string
+  - name: brief
+    label: 卡片简述
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+  - name: desc
+    label: 详情介绍
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+  - name: tags
+    label: 标签
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: string
+      list: true
+    - name: zh
+      label: 简体中文
+      type: string
+      list: true
+    - name: fr
+      label: Français
+      type: string
+      list: true
+    - name: es
+      label: Español
+      type: string
+      list: true
+    - name: ar
+      label: العربية
+      type: string
+      list: true
+  - name: images
+    label: 产品图片（可多张，第一张为主图）
+    type: image
+    options:
+      multiple:
+        max: 12
+  - name: crop
+    label: 主图特殊裁切（一般留空）
+    type: string
+- name: about
+  label: ⑤ 公司介绍（关于鸿旭）
+  type: file
+  path: data/about.json
+  fields:
+  - name: heading
+    label: 标题
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+  - name: paragraphs
+    label: 介绍段落
+    type: object
+    list: true
+    fields:
+    - name: text
+      label: 段落内容
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: text
+      - name: zh
+        label: 简体中文
+        type: text
+      - name: fr
+        label: Français
+        type: text
+      - name: es
+        label: Español
+        type: text
+      - name: ar
+        label: العربية
+        type: text
+  - name: facts
+    label: 公司资料表
+    type: object
+    list: true
+    fields:
+    - name: label
+      label: 项目名
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+      - name: zh
+        label: 简体中文
+        type: string
+      - name: fr
+        label: Français
+        type: string
+      - name: es
+        label: Español
+        type: string
+      - name: ar
+        label: العربية
+        type: string
+    - name: value
+      label: 内容
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+      - name: zh
+        label: 简体中文
+        type: string
+      - name: fr
+        label: Français
+        type: string
+      - name: es
+        label: Español
+        type: string
+      - name: ar
+        label: العربية
+        type: string
+- name: oem
+  label: ⑥ OEM / ODM 服务介绍
+  type: file
+  path: data/oem.json
+  fields:
+  - name: heading
+    label: 标题
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: string
+    - name: zh
+      label: 简体中文
+      type: string
+    - name: fr
+      label: Français
+      type: string
+    - name: es
+      label: Español
+      type: string
+    - name: ar
+      label: العربية
+      type: string
+  - name: intro
+    label: 说明
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+  - name: services
+    label: 服务项目
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: 名称
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+      - name: zh
+        label: 简体中文
+        type: string
+      - name: fr
+        label: Français
+        type: string
+      - name: es
+        label: Español
+        type: string
+      - name: ar
+        label: العربية
+        type: string
+    - name: text
+      label: 说明
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: text
+      - name: zh
+        label: 简体中文
+        type: text
+      - name: fr
+        label: Français
+        type: text
+      - name: es
+        label: Español
+        type: text
+      - name: ar
+        label: العربية
+        type: text
+  - name: specTitle
+    label: 定制项目表标题
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: string
+    - name: zh
+      label: 简体中文
+      type: string
+    - name: fr
+      label: Français
+      type: string
+    - name: es
+      label: Español
+      type: string
+    - name: ar
+      label: العربية
+      type: string
+  - name: specs
+    label: 可定制项目
+    type: object
+    list: true
+    fields:
+    - name: label
+      label: 项目
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+      - name: zh
+        label: 简体中文
+        type: string
+      - name: fr
+        label: Français
+        type: string
+      - name: es
+        label: Español
+        type: string
+      - name: ar
+        label: العربية
+        type: string
+    - name: value
+      label: 内容
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+      - name: zh
+        label: 简体中文
+        type: string
+      - name: fr
+        label: Français
+        type: string
+      - name: es
+        label: Español
+        type: string
+      - name: ar
+        label: العربية
+        type: string
+  - name: steps
+    label: 合作流程
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: 步骤
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+      - name: zh
+        label: 简体中文
+        type: string
+      - name: fr
+        label: Français
+        type: string
+      - name: es
+        label: Español
+        type: string
+      - name: ar
+        label: العربية
+        type: string
+    - name: text
+      label: 说明
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+      - name: zh
+        label: 简体中文
+        type: string
+      - name: fr
+        label: Français
+        type: string
+      - name: es
+        label: Español
+        type: string
+      - name: ar
+        label: العربية
+        type: string
+- name: factory
+  label: ⑦ 工厂展示
+  type: file
+  path: data/factory.json
+  fields:
+  - name: heading
+    label: 标题
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: string
+    - name: zh
+      label: 简体中文
+      type: string
+    - name: fr
+      label: Français
+      type: string
+    - name: es
+      label: Español
+      type: string
+    - name: ar
+      label: العربية
+      type: string
+  - name: intro
+    label: 说明
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+  - name: photos
+    label: 工厂照片
+    type: object
+    list: true
+    fields:
+    - name: image
+      label: 照片
+      type: image
+    - name: title
+      label: 照片说明
+      type: object
+      fields:
+      - name: en
+        label: English
+        type: string
+      - name: zh
+        label: 简体中文
+        type: string
+      - name: fr
+        label: Français
+        type: string
+      - name: es
+        label: Español
+        type: string
+      - name: ar
+        label: العربية
+        type: string
+    - name: focus
+      label: 取景位置（如 50% 50%，一般不用改）
+      type: string
+- name: news
+  label: ⑧ 新闻动态（勾选“发布”才显示；没有已发布内容时栏目自动隐藏）
+  type: file
+  path: data/news.json
+  list: true
+  fields:
+  - name: published
+    label: 发布
+    type: boolean
+    default: false
+  - name: date
+    label: 日期
+    type: string
+  - name: image
+    label: 配图
+    type: image
+  - name: title
+    label: 标题
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+  - name: summary
+    label: 摘要
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+  - name: body
+    label: 正文（段落之间空一行）
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+- name: cases
+  label: ⑨ 客户案例（勾选“发布”才显示）
+  type: file
+  path: data/cases.json
+  list: true
+  fields:
+  - name: published
+    label: 发布
+    type: boolean
+    default: false
+  - name: image
+    label: 配图
+    type: image
+  - name: customer
+    label: 客户（如 公司名 · 国家）
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: string
+    - name: zh
+      label: 简体中文
+      type: string
+    - name: fr
+      label: Français
+      type: string
+    - name: es
+      label: Español
+      type: string
+    - name: ar
+      label: العربية
+      type: string
+  - name: title
+    label: 标题
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+  - name: summary
+    label: 摘要
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+  - name: body
+    label: 正文（段落之间空一行）
+    type: object
+    fields:
+    - name: en
+      label: English
+      type: text
+    - name: zh
+      label: 简体中文
+      type: text
+    - name: fr
+      label: Français
+      type: text
+    - name: es
+      label: Español
+      type: text
+    - name: ar
+      label: العربية
+      type: text
+settings:
+  content:
+    merge: true
